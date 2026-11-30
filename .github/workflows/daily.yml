@@ -27,7 +27,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # This repo uses SHA-256 object IDs, which actions/checkout can't fetch
+      # (it initialises a SHA-1 repo first). A plain clone detects the format.
+      - name: Check out
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
