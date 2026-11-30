@@ -2,6 +2,11 @@ name = "volos-vocabulary"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
+# Live at https://volos-vocabulary.elfsong.workers.dev. Preview URLs are off so
+# untested versions are never publicly reachable.
+workers_dev = true
+preview_urls = false
+
 # The game's static files. Requests that don't match a file fall through to
 # the Worker (today.json, result, stats). site/.assetsignore keeps any local
 # today.json from being uploaded.

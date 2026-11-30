@@ -1,6 +1,8 @@
 # volos-vocabulary
 Validate your virtuosity in Volo’s vastly vexing vocabulary
 
+**Play:** https://volos-vocabulary.elfsong.workers.dev
+
 A daily Wordle-style puzzle built from *Baldur's Gate 3*: characters, gods,
 places, creatures, spells, items, voice actors and the studio. Words are 5, 6
 or 7 letters, you get 6 guesses, and there's an optional one- or two-word hint.

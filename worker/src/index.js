@@ -20,7 +20,7 @@ export default {
     const list = await wordList(env);
     const today = puzzleNumber(list.start, Date.now());
 
-    if (url.pathname === "/today.json" && request.method === "GET") {
+    if (url.pathname === "/today.json" && (request.method === "GET" || request.method === "HEAD")) {
       const [w, h] = list.words[(today - 1) % list.words.length];
       return json({ n: today, d: encode({ w, h }) }, 200, {
         // Cache until the next UTC midnight, so the switch-over is exact.
