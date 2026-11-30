@@ -283,6 +283,9 @@ dialog p { line-height: 1.5; font-size: 15px; }
 .bar { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .bar div { background: var(--absent); color: #fff; padding: 2px 8px; text-align: right; font-weight: 700; min-width: 24px; }
 .bar.current div { background: var(--correct); }
+.bar span { width: 10px; text-align: center; }
+#global-meta { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.global .bar div { font-weight: 600; }
 
 .share-row { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; gap: 12px; }
 .next { font-size: 13px; color: var(--muted); }

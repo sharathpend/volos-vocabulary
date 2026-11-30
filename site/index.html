@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>Volo's Vocabulary</title>
   <meta name="description" content="A daily word puzzle from the world of Baldur's Gate 3.">
+  <!-- Where the global stats live ("." = this site's Worker). Empty turns them off. -->
+  <meta name="stats-api" content=".">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -73,6 +75,10 @@
     </div>
     <h3>Guess distribution</h3>
     <div id="dist" class="dist"></div>
+    <div id="global" hidden>
+      <h3>Everyone today <span id="global-meta"></span></h3>
+      <div id="global-dist" class="dist"></div>
+    </div>
     <div class="share-row" id="share-row" hidden>
       <div class="next">Next word in <span id="countdown">--:--:--</span></div>
       <button id="share-btn" class="share-btn">Share</button>

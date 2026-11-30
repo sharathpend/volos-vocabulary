@@ -1,11 +1,12 @@
 "use strict";
 
-// Must match KEY in scripts/publish_today.py. This only keeps the answer from
+// Must match KEY in worker/src/index.js. This only keeps the answer from
 // being readable at a glance in today.json; it is not real security.
 const KEY = "volos-vocabulary";
 const MAX_GUESSES = 6;
 const STATS_KEY = "vv-stats";
 const GAME_KEY = "vv-game";
+const STATS_API = (document.querySelector('meta[name="stats-api"]')?.content || "").replace(/\/$/, "");
 
 const $ = (id) => document.getElementById(id);
 
@@ -200,8 +201,63 @@ function recordStats() {
 
 const PRAISE = ["Legendary!", "Critical hit!", "Inspired!", "Well rolled!", "Close call!", "Phew!"];
 
+// ---------- global stats (optional; see worker/) ----------
+
+function clientId() {
+  let id = load("vv-client", null);
+  if (!id) { id = crypto.randomUUID(); save("vv-client", id); }
+  return id;
+}
+
+// Send this game's result once. Retried on later visits if it failed.
+async function reportResult() {
+  if (!STATS_API || state.reported || state.status === "playing") return;
+  try {
+    const res = await fetch(`${STATS_API}/result`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        puzzle,
+        guesses: state.status === "won" ? state.guesses.length : 0,
+        hint: state.hintUsed,
+        client: clientId(),
+      }),
+    });
+    if (res.ok || res.status === 429 || res.status === 400) {
+      state.reported = true;
+      save(GAME_KEY, state);
+    }
+  } catch { /* offline; try again next visit */ }
+}
+
+async function showGlobal() {
+  if (!STATS_API || state?.status === "playing") return;
+  try {
+    const g = await (await fetch(`${STATS_API}/stats?puzzle=${puzzle}`)).json();
+    if (!g.total) return;
+    const keys = ["1", "2", "3", "4", "5", "6", "X"];
+    const top = Math.max(1, ...keys.map((k) => g.dist[k]));
+    const mine = state.status === "won" ? String(state.guesses.length) : "X";
+    const box = $("global-dist");
+    box.innerHTML = "";
+    box.classList.add("global");
+    for (const k of keys) {
+      const n = g.dist[k];
+      const pct = Math.round((100 * n) / g.total);
+      const bar = document.createElement("div");
+      bar.className = "bar" + (k === mine ? " current" : "");
+      bar.innerHTML = `<span>${k}</span><div style="width:${Math.max(8, (100 * n) / top)}%">${pct}%</div>`;
+      box.appendChild(bar);
+    }
+    const players = `${g.total} ${g.total === 1 ? "player" : "players"}`;
+    $("global-meta").textContent = `· ${players} · ${Math.round((100 * g.hints) / g.total)}% used the hint`;
+    $("global").hidden = false;
+  } catch { /* stats are a bonus; ignore failures */ }
+}
+
 function finish(fresh) {
   if (fresh) recordStats();
+  reportResult();
   if (state.status === "won") {
     rowEl(state.guesses.length - 1).classList.add("win");
     if (fresh) toast(PRAISE[state.guesses.length - 1], 1800);
@@ -232,6 +288,7 @@ function openStats() {
     dist.appendChild(bar);
   }
   $("stats-dialog").showModal();
+  showGlobal();
 }
 
 function shareText() {

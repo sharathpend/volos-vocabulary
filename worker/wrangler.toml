@@ -1,0 +1,19 @@
+name = "volos-vocabulary"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The game's static files. Requests that don't match a file fall through to
+# the Worker (today.json, result, stats). site/.assetsignore keeps any local
+# today.json from being uploaded.
+[assets]
+directory = "../site"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "volos-vocabulary-stats"
+database_id = "b15f7e3d-ad16-4f2d-b1f0-05173952c2d8"
+
+# Secrets (set with `npx wrangler secret put NAME`, never committed):
+#   WORDLIST  contents of data/secret_wordlist.txt
+#   IP_SALT   random string for hashing IPs

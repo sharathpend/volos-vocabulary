@@ -1,5 +1,5 @@
 # The curated word list, hints and raw scrape stay private.
-# They reach the site only through a GitHub Actions secret (see README).
+# They reach the site only through a Cloudflare Worker secret (see README).
 data/
 
 # Python
@@ -9,8 +9,15 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Generated daily from the secret; never committed.
+# Never serve a stale local puzzle file; the Worker generates it.
 site/today.json
 
 # Local preview config
 .claude/
+
+# Cloudflare Worker local state
+worker/.wrangler/
+worker/node_modules/
+
+# Local Worker secrets for `wrangler dev`
+worker/.dev.vars
