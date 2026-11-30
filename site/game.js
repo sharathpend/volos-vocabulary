@@ -257,6 +257,27 @@ function countdown() {
   $("countdown").textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
 }
 
+// ---------- theme ----------
+
+// With no saved choice the page follows the system setting (see style.css).
+function currentTheme() {
+  return document.documentElement.dataset.theme ||
+    (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+}
+
+function labelThemeButton() {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  $("theme-btn").setAttribute("aria-label", `Switch to ${next} mode`);
+  $("theme-btn").title = `Switch to ${next} mode`;
+}
+
+function toggleTheme() {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("vv-theme", next); } catch { /* private mode */ }
+  labelThemeButton();
+}
+
 // ---------- start ----------
 
 async function init() {
@@ -271,6 +292,8 @@ async function init() {
   document.querySelectorAll("dialog").forEach((d) =>
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
   $("help-btn").addEventListener("click", () => $("help-dialog").showModal());
+  $("theme-btn").addEventListener("click", toggleTheme);
+  labelThemeButton();
   $("stats-btn").addEventListener("click", openStats);
   $("share-btn").addEventListener("click", share);
   $("hint-btn").addEventListener("click", () => {
