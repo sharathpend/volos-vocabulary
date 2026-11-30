@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Volo's Vocabulary</title>
+  <meta name="description" content="A daily word puzzle from the world of Baldur's Gate 3.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="help-btn" aria-label="How to play">?</button>
+    <h1>Volo's Vocabulary</h1>
+    <button class="icon-btn" id="stats-btn" aria-label="Statistics">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 20h3V10H4v10zm6.5 0h3V4h-3v16zM17 20h3v-7h-3v7z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <div class="subbar">
+      <span id="puzzle-label">Loading…</span>
+      <button id="hint-btn" class="hint-btn" disabled>Reveal hint</button>
+    </div>
+    <div id="hint" class="hint" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="board" class="board" aria-label="Guess board"></div>
+  </main>
+
+  <div id="keyboard" class="keyboard" aria-label="Keyboard"></div>
+
+  <dialog id="help-dialog">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2>How to play</h2>
+    <p>Guess the hidden word from Baldur's Gate 3 in 6 tries. The word changes every day and can be <strong>5, 6 or 7 letters</strong> long.</p>
+    <p>It could be a character, god, place, creature, spell, item, voice actor or something about the people who made the game.</p>
+    <div class="example">
+      <div class="tile correct">V</div><div class="tile">O</div><div class="tile present">L</div><div class="tile absent">O</div><div class="tile">S</div>
+    </div>
+    <p><span class="swatch correct"></span> right letter, right spot<br>
+       <span class="swatch present"></span> in the word, wrong spot<br>
+       <span class="swatch absent"></span> not in the word</p>
+    <p>Stuck? <strong>Reveal hint</strong> gives you a short, cryptic clue. Your share card will show 💡 if you used it.</p>
+    <p class="fine">A fan-made game, not affiliated with Larian Studios or Wizards of the Coast.</p>
+  </dialog>
+
+  <dialog id="stats-dialog">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div id="result" class="result" hidden>
+      <h2 id="result-title"></h2>
+      <p class="answer" id="result-word"></p>
+      <p class="answer-hint" id="result-hint"></p>
+    </div>
+    <h2>Statistics</h2>
+    <div class="stats">
+      <div><span id="st-played">0</span>Played</div>
+      <div><span id="st-win">0</span>Win %</div>
+      <div><span id="st-streak">0</span>Streak</div>
+      <div><span id="st-max">0</span>Best</div>
+    </div>
+    <h3>Guess distribution</h3>
+    <div id="dist" class="dist"></div>
+    <div class="share-row" id="share-row" hidden>
+      <div class="next">Next word in <span id="countdown">--:--:--</span></div>
+      <button id="share-btn" class="share-btn">Share</button>
+    </div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>

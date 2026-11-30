@@ -1,0 +1,43 @@
+name: Publish daily puzzle
+
+# Builds the site with ONLY today's word (from the WORDLIST secret) and deploys
+# it to GitHub Pages. Nothing is committed: today.json exists only in the
+# deployed site, and the full list never leaves the secret.
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 00:00 UTC, when the new puzzle starts
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write today's puzzle
+        run: python scripts/publish_today.py
+        env:
+          WORDLIST: ${{ secrets.WORDLIST }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

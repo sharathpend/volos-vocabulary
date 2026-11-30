@@ -1,0 +1,16 @@
+# The curated word list, hints and raw scrape stay private.
+# They reach the site only through a GitHub Actions secret (see README).
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Generated daily from the secret; never committed.
+site/today.json
+
+# Local preview config
+.claude/
